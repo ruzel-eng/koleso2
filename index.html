@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114970607', 'ym');
+
+    ym(114970607, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114970607" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Колесо бонусов для ПВХ-брудеров — БрудерБонус</title>
+  <style>
+    :root { 
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --accent: #D97706;
+      --accent-dark: #B45309;
+      --accent-light: #FEF3C7;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --danger: #DC2626;
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-light);
+    }
+
+    .sound-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hero p strong {
+      color: var(--text);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Wheel Stage */
+    .wheel-stage {
+      position: relative;
+      width: 312px;
+      height: 312px;
+      margin: 10px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-rim {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 6px solid #F59E0B;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14), inset 0 0 0 3px #1E293B;
+      overflow: hidden;
+    }
+
+    #wheelRotor {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      transform: rotate(0deg);
+    }
+
+    #wheelSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Pointer */
+    .pointer-wrap {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: 38px;
+      height: 44px;
+      transform-origin: 50% 8px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+      pointer-events: none;
+    }
+
+    .pointer-wrap.tick {
+      animation: pointerTick 0.12s ease-out;
+    }
+
+    @keyframes pointerTick {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      45% { transform: translateX(-50%) rotate(-18deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    /* Center Start Button */
+    .center-start {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid #F59E0B;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .center-start:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .center-start:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    /* Status & Main CTA */
+    .spins-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .spins-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .spins-badge.zero {
+      background: #94A3B8;
+    }
+
+    .main-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.28);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .main-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .main-btn:disabled {
+      background: #CBD5E1;
+      color: #475569;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .sub-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Horizontal Tracker Row */
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tracker-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .track-chip {
+      flex: 0 0 auto;
+      min-width: 156px;
+      max-width: 190px;
+      border-radius: 14px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12px;
+    }
+
+    .track-chip.done {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+
+    .track-chip.ready {
+      background: var(--success-bg);
+      border-color: #86EFAC;
+    }
+
+    .track-chip.add-slot {
+      border: 1.5px dashed #94A3B8;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      color: var(--accent-dark);
+      font-weight: 700;
+      min-width: 138px;
+    }
+
+    .track-head {
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .track-chip.done .track-head {
+      color: var(--accent-dark);
+    }
+
+    .track-chip.ready .track-head {
+      color: var(--success);
+    }
+
+    .track-prize {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .track-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Key Activation & Contact */
+    .key-box {
+      border-top: 1px dashed var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+
+    .key-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .key-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      outline: none;
+    }
+
+    .key-input:focus {
+      border-color: var(--accent);
+    }
+
+    .key-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .msg-line {
+      font-size: 12px;
+      margin-top: 7px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .msg-line.ok { color: var(--success); }
+    .msg-line.err { color: var(--danger); }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .contact-btn.tg {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .contact-btn.wa {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      color: #15803D;
+    }
+
+    /* Won Bonuses List */
+    .bonus-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      background: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bonus-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bonus-title {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .bonus-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .code-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .coupon-ticket {
+      border: 2px dashed #F59E0B;
+      background: #FFFBEB;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .coupon-prize {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .coupon-code {
+      display: inline-block;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .coupon-meta {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .admin-table th, .admin-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 4px;
+      text-align: left;
+    }
+
+    .generated-key-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      border: 1px solid #86EFAC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 15px;
+      color: #14532D;
+    }
+
+    /* Private Owner Analytics Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand" id="brandLogo" title="БрудерБонус">
+        <span class="brand-dot"></span>
+        <span>БрудерБонус</span>
+      </div>
+      <button type="button" class="sound-btn" id="soundToggle">🔊 Звук вкл</button>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Колесо бонусов к ПВХ-брудеру</h1>
+      <p>Испытайте удачу бесплатно: выиграйте <strong>поилку, кормушку, лампу, упаковку для ТК</strong> или <strong>скидку до 10%</strong> на модели Medium и Standard!</p>
+    </div>
+
+    <!-- Main Wheel Card -->
+    <div class="card">
+      <div class="wheel-stage">
+        <div class="pointer-wrap" id="wheelPointer">
+          <svg viewBox="0 0 40 46" width="38" height="44">
+            <path d="M20 44 L4 14 A16 16 0 1 1 36 14 Z" fill="#0F172A" stroke="#F59E0B" stroke-width="3"/>
+            <circle cx="20" cy="15" r="5" fill="#F59E0B"/>
+          </svg>
+        </div>
+
+        <div class="wheel-rim">
+          <div id="wheelRotor">
+            <svg id="wheelSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <path d="M200,200 L200,4 A196,196 0 0,1 338.6,61.4 Z" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="248" y="88" fill="#0F172A" font-size="13" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(-67.5 248 88)">Поилка</text>
+
+              <path d="M200,200 L338.6,61.4 A196,196 0 0,1 396,200 Z" fill="#FFEDD5" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="312" y="152" fill="#9A3412" font-size="13" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(-22.5 312 152)">Скидка 5%</text>
+
+              <path d="M200,200 L396,200 A196,196 0 0,1 338.6,338.6 Z" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="312" y="248" fill="#14532D" font-size="13" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(22.5 312 248)">Кормушка</text>
+
+              <path d="M200,200 L338.6,338.6 A196,196 0 0,1 200,396 Z" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="248" y="312" fill="#075985" font-size="13" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(67.5 248 312)">Лампа</text>
+
+              <path d="M200,200 L200,396 A196,196 0 0,1 61.4,338.6 Z" fill="#F3E8FF" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="152" y="312" fill="#581C87" font-size="12" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(112.5 152 312)">Упаковка ТК</text>
+
+              <path d="M200,200 L61.4,338.6 A196,196 0 0,1 4,200 Z" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="88" y="248" fill="#991B1B" font-size="12.5" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(157.5 88 248)">Скидка 10%</text>
+
+              <path d="M200,200 L4,200 A196,196 0 0,1 61.4,61.4 Z" fill="#CCFBF1" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="88" y="152" fill="#115E59" font-size="12" font-weight="800" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(202.5 88 152)">Термометр</text>
+
+              <path d="M200,200 L61.4,61.4 A196,196 0 0,1 200,4 Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="152" y="88" fill="#0F172A" font-size="12.5" font-weight="900" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(247.5 152 88)">СУПЕРПРИЗ</text>
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" class="center-start" id="centerSpinBtn">СТАРТ</button>
+      </div>
+
+      <div class="spins-pill">
+        <span>Доступно вращений:</span>
+        <span class="spins-badge" id="spinsCountBadge">1</span>
+      </div>
+
+      <button type="button" class="main-btn" id="mainSpinBtn">
+        <span>🎡</span>
+        <span id="mainSpinText">Крутить колесо бесплатно</span>
+      </button>
+
+      <div class="sub-note">
+        1 бесплатная попытка при первом входе • Действует при заказе ПВХ-брудера (1 промокод на выбор)
+      </div>
+
+      <!-- Horizontal Tracker Row -->
+      <div style="margin-top: 16px;">
+        <div class="section-title">
+          <span>Ваши попытки и ключи</span>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="trackerCounter">0 пройдено</span>
+        </div>
+        <div class="tracker-row" id="trackerRow"></div>
+      </div>
+
+      <!-- Key Activation & Direct Contact -->
+      <div class="key-box" id="keySection">
+        <div class="section-title" style="margin-bottom: 4px;">
+          <span>🔑 Дополнительная попытка по ключу</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          Хотите ещё вращение? Напишите мастеру, получите одноразовый ключ доступа и активируйте его ниже:
+        </div>
+
+        <div class="key-row">
+          <input type="text" class="key-input" id="keyInput" placeholder="Например: KEY1-7A9C2" autocomplete="off" />
+          <button type="button" class="key-btn" id="activateKeyBtn">Активировать</button>
+        </div>
+        <div class="msg-line" id="keyMsg"></div>
+
+        <div class="contact-actions">
+          <a class="contact-btn tg" id="tgLink" href="https://t.me/+79613707561" target="_blank" rel="noopener">
+            ✈️ Написать в Telegram
+          </a>
+          <a class="contact-btn wa" id="waLink" href="https://wa.me/79613707561" target="_blank" rel="noopener">
+            💬 Написать в WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Won Bonuses History -->
+    <div class="card">
+      <div class="section-title">
+        <span>🎁 Мои бонусы к заказу</span>
+        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">1 промокод на заказ</span>
+      </div>
+      <div id="bonusesList">
+        <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px 0;">
+          Пока нет выигрышей — нажмите «Крутить колесо бесплатно»!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Modal (Coupon Ticket) -->
+  <div class="modal-backdrop" id="winModal">
+    <div class="modal-card">
+      <div style="text-align: center; font-size: 13px; font-weight: 800; color: var(--accent-dark); text-transform: uppercase;">
+        Поздравляем! Ваш купон готов
+      </div>
+
+      <div class="coupon-ticket">
+        <div class="coupon-prize" id="modalPrizeName">Поилка в подарок к брудеру</div>
+        <div class="coupon-code" id="modalPromoCode">BRU-1234</div>
+        <div class="coupon-meta" id="modalMetaInfo">
+          Попытка №1 (Бесплатная)<br />
+          Дата и время: 09.12.2026 в 12:00
+        </div>
+      </div>
+
+      <div style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 12px;">
+        Сделайте скриншот купона или скопируйте его и отправьте мастеру при заказе ПВХ-брудера (к одному заказу применяется 1 лучший бонус на выбор).
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="main-btn" id="copyFullCouponBtn" style="padding: 13px; font-size: 14px;">
+          📋 Скопировать весь купон для мастера
+        </button>
+        <button type="button" class="btn-secondary" id="closeWinModalBtn">
+          Понятно, закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Admin Modal (Only visible after 3 taps/hold + PIN) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+        <strong style="font-size: 16px;">🛠 Закрытая панель мастера</strong>
+        <button type="button" class="copy-mini" id="closeAdminBtn">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinView">
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">
+          Введите PIN-код мастера для доступа к статистике посетителей и генератору ключей:
+        </div>
+        <div class="key-row">
+          <input type="password" inputmode="numeric" class="key-input" id="adminPinInput" placeholder="Введите PIN-код" />
+          <button type="button" class="key-btn" id="adminLoginBtn">Войти</button>
+        </div>
+        <div class="msg-line err" id="adminPinMsg"></div>
+      </div>
+
+      <!-- Admin Controls -->
+      <div id="adminPanelView" style="display: none;">
+        <!-- Private Analytics Section -->
+        <div style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 13px; font-weight: 800;">📊 Счётчик посетителей и игр</span>
+            <button type="button" class="copy-mini" id="refreshStatsBtn" style="padding: 4px 8px; font-size: 11px;">↻ Обновить</button>
+          </div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+            Данные из вашей Google Таблицы. Видно только вам после ввода PIN-кода.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num" id="statUniqueUsers">...</div>
+              <div class="stat-lbl">Уник. людей зашло</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statTotalVisits">...</div>
+              <div class="stat-lbl">Всего открытий</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statTotalSpins">...</div>
+              <div class="stat-lbl">Прокруток колеса</div>
+            </div>
+          </div>
+          <div id="statsStatusNote" style="font-size: 11px; color: var(--text-muted); text-align: center;"></div>
+        </div>
+
+        <!-- Key Generator -->
+        <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">
+          🔑 Сгенерировать одноразовый ключ для клиента:
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <button type="button" class="main-btn" id="genKey1Btn" style="padding: 11px; font-size: 13px;">
+            +1 попытка (KEY1)
+          </button>
+          <button type="button" class="main-btn" id="genKey2Btn" style="padding: 11px; font-size: 13px; background: #0F172A; box-shadow: none;">
+            +2 попытки (KEY2)
+          </button>
+        </div>
+
+        <div id="generatedKeyArea" style="display: none;" class="generated-key-box">
+          <span id="generatedKeyText">KEY1-XXXXX</span>
+          <button type="button" class="copy-mini" id="copyGenKeyBtn">Скопировать</button>
+        </div>
+
+        <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px;">
+          <div style="font-size: 12px; font-weight: 800; margin-bottom: 4px;">Шансы выпадения секторов:</div>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Приз</th><th>Шанс</th></tr>
+            </thead>
+            <tbody id="adminOddsBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 12px; display: flex; gap: 8px;">
+          <button type="button" class="btn-secondary" id="adminAddTestSpinBtn" style="font-size: 12px; padding: 9px;">
+            +1 тест-спин себе
+          </button>
+          <button type="button" class="btn-secondary" id="adminResetLocalBtn" style="font-size: 12px; padding: 9px; color: var(--danger);">
+            Сбросить этот браузер
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // НАСТРОЙКИ МАСТЕРА
+      // ============================================================
+      const MASTER_CONFIG = {
+        pin: "89613707561",                        // Твой личный PIN-код от статистики и ключей
+        secretSalt: "BRUDER_PVC_2026_OK",          // Секретная соль для проверки ключей
+        whatsappPhone: "79613707561",              // Номер WhatsApp в формате 79XXXXXXXXX
+        telegramUsername: "",                      // Если есть @ник в Telegram, впиши без @ (иначе откроет по номеру)
+        googleScriptUrl: "https://script.google.com/macros/s/AKfycbye9VIHdufDIu3SxptLAxqp5NUvznwN3AwUYnlM4rMAaintVwZ2Uh9Bvsx4P8bFME4b/exec"
+      };
+
+      // Шансы настроены так, чтобы чаще всего выпадали 5% и 10% (в сумме 70%)
+      const SECTORS = [
+        { label: "Поилка",      full: "Поилка в подарок к брудеру",                   weight: 10, prefix: "POI" },
+        { label: "Скидка 5%",   full: "Скидка 5% на ПВХ-брудер",                      weight: 42, prefix: "SK5" },
+        { label: "Кормушка",    full: "Кормушка в подарок к брудеру",                 weight: 9,  prefix: "KOR" },
+        { label: "Лампа",       full: "Запасная лампа обогрева в подарок",            weight: 4,  prefix: "LMP" },
+        { label: "Упаковка ТК", full: "Бесплатная защитная упаковка для отправки ТК", weight: 3,  prefix: "UPK" },
+        { label: "Скидка 10%",  full: "Скидка 10% на ПВХ-брудер",                     weight: 28, prefix: "S10" },
+        { label: "Термометр",   full: "Гигрометр-термометр в подарок",                weight: 3,  prefix: "TRM" },
+        { label: "СУПЕРПРИЗ",   full: "Суперприз: Поилка + кормушка + лампа",        weight: 1,  prefix: "SUP" }
+      ];
+
+      const STORAGE_KEY = "bruder_wheel_state_v5";
+
+      function defaultState() {
+        return {
+          queue: [{ source: "Бесплатная" }],
+          history: [],
+          usedKeys: [],
+          currentAngle: 0,
+          soundOn: true,
+          visitorCounted: false
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed);
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let isSpinning = false;
+      let lastCouponText = "";
+
+      // ============================================================
+      // СКРЫТАЯ АНАЛИТИКА ЧЕРЕЗ GOOGLE ТАБЛИЦУ
+      // ============================================================
+      function sendToSheet(payload) {
+        if (!MASTER_CONFIG.googleScriptUrl) return;
+        try {
+          fetch(MASTER_CONFIG.googleScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      function trackPageVisit() {
+        sendToSheet({ type: "visit" });
+        if (!state.visitorCounted) {
+          state.visitorCounted = true;
+          saveState();
+          sendToSheet({ type: "unique" });
+        }
+      }
+
+      async function loadPrivateStats() {
+        const uEl = document.getElementById("statUniqueUsers");
+        const vEl = document.getElementById("statTotalVisits");
+        const sEl = document.getElementById("statTotalSpins");
+        const noteEl = document.getElementById("statsStatusNote");
+
+        uEl.textContent = "...";
+        vEl.textContent = "...";
+        sEl.textContent = "...";
+        noteEl.textContent = "Загрузка данных из Google Таблицы...";
+
+        try {
+          const resp = await fetch(MASTER_CONFIG.googleScriptUrl, { method: "GET" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const data = await resp.json();
+          uEl.textContent = typeof data.unique === "number" ? data.unique : 0;
+          vEl.textContent = typeof data.visits === "number" ? data.visits : 0;
+          sEl.textContent = typeof data.spins === "number" ? data.spins : 0;
+          noteEl.textContent = "Обновлено: " + formatNow();
+        } catch (err) {
+          uEl.textContent = "—";
+          vEl.textContent = "—";
+          sEl.textContent = "—";
+          noteEl.textContent = "Не удалось загрузить статистику. Проверьте доступ «Все» в настройках скрипта.";
+        }
+      }
+
+      // DOM elements
+      const wheelRotor = document.getElementById("wheelRotor");
+      const wheelPointer = document.getElementById("wheelPointer");
+      const centerSpinBtn = document.getElementById("centerSpinBtn");
+      const mainSpinBtn = document.getElementById("mainSpinBtn");
+      const mainSpinText = document.getElementById("mainSpinText");
+      const spinsCountBadge = document.getElementById("spinsCountBadge");
+      const trackerRow = document.getElementById("trackerRow");
+      const trackerCounter = document.getElementById("trackerCounter");
+      const keyInput = document.getElementById("keyInput");
+      const activateKeyBtn = document.getElementById("activateKeyBtn");
+      const keyMsg = document.getElementById("keyMsg");
+      const bonusesList = document.getElementById("bonusesList");
+      const soundToggle = document.getElementById("soundToggle");
+
+      const winModal = document.getElementById("winModal");
+      const modalPrizeName = document.getElementById("modalPrizeName");
+      const modalPromoCode = document.getElementById("modalPromoCode");
+      const modalMetaInfo = document.getElementById("modalMetaInfo");
+      const copyFullCouponBtn = document.getElementById("copyFullCouponBtn");
+      const closeWinModalBtn = document.getElementById("closeWinModalBtn");
+
+      const brandLogo = document.getElementById("brandLogo");
+      const adminModal = document.getElementById("adminModal");
+      const closeAdminBtn = document.getElementById("closeAdminBtn");
+      const adminPinView = document.getElementById("adminPinView");
+      const adminPanelView = document.getElementById("adminPanelView");
+      const adminPinInput = document.getElementById("adminPinInput");
+      const adminLoginBtn = document.getElementById("adminLoginBtn");
+      const adminPinMsg = document.getElementById("adminPinMsg");
+      const refreshStatsBtn = document.getElementById("refreshStatsBtn");
+      const genKey1Btn = document.getElementById("genKey1Btn");
+      const genKey2Btn = document.getElementById("genKey2Btn");
+      const generatedKeyArea = document.getElementById("generatedKeyArea");
+      const generatedKeyText = document.getElementById("generatedKeyText");
+      const copyGenKeyBtn = document.getElementById("copyGenKeyBtn");
+      const adminOddsBody = document.getElementById("adminOddsBody");
+      const adminAddTestSpinBtn = document.getElementById("adminAddTestSpinBtn");
+      const adminResetLocalBtn = document.getElementById("adminResetLocalBtn");
+
+      function setupContacts() {
+        const tgLink = document.getElementById("tgLink");
+        const waLink = document.getElementById("waLink");
+        const askText = encodeURIComponent("Здравствуйте! Хочу получить дополнительный ключ на 1 или 2 попытки в колесе бонусов для ПВХ-брудера.");
+        if (MASTER_CONFIG.telegramUsername) {
+          tgLink.href = "https://t.me/" + MASTER_CONFIG.telegramUsername.replace(/^@/, "") + "?text=" + askText;
+        } else if (MASTER_CONFIG.whatsappPhone) {
+          tgLink.href = "https://t.me/+" + MASTER_CONFIG.whatsappPhone.replace(/\D/g, "");
+        }
+        if (MASTER_CONFIG.whatsappPhone) {
+          waLink.href = "https://wa.me/" + MASTER_CONFIG.whatsappPhone.replace(/\D/g, "") + "?text=" + askText;
+        }
+      }
+
+      let audioCtx = null;
+      function playTick() {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.045);
+        } catch (e) {}
+      }
+
+      function playWin() {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            const t = audioCtx.currentTime + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.26);
+          });
+        } catch (e) {}
+      }
+
+      function calcKeyCheck(prefix, body) {
+        const raw = prefix + "-" + body + ":" + MASTER_CONFIG.secretSalt;
+        let hash = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          hash ^= raw.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const c1 = chars[(hash >>> 0) % chars.length];
+        const c2 = chars[((hash >>> 8) ^ (hash >>> 16)) % chars.length];
+        return c1 + c2;
+      }
+
+      function generateAccessKey(spinsCount) {
+        const prefix = spinsCount === 2 ? "KEY2" : "KEY1";
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let body = "";
+        for (let i = 0; i < 3; i++) {
+          body += chars[Math.floor(Math.random() * chars.length)];
+        }
+        const check = calcKeyCheck(prefix, body);
+        return `${prefix}-${body}${check}`;
+      }
+
+      function validateAccessKey(input) {
+        const clean = input.trim().toUpperCase();
+        const match = clean.match(/^(KEY1|KEY2)-([A-Z2-9]{3})([A-Z2-9]{2})$/);
+        if (!match) return { valid: false, reason: "Неверный формат ключа (пример: KEY1-7A9C2)." };
+        const [, prefix, body, check] = match;
+        if (calcKeyCheck(prefix, body) !== check) {
+          return { valid: false, reason: "Ключ недействителен или введён с ошибкой." };
+        }
+        if (state.usedKeys.includes(clean)) {
+          return { valid: false, reason: "Этот ключ уже был использован ранее." };
+        }
+        return {
+          valid: true,
+          code: clean,
+          spins: prefix === "KEY2" ? 2 : 1
+        };
+      }
+
+      function formatNow() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const min = String(d.getMinutes()).padStart(2, "0");
+        return `${dd}.${mm}.${yyyy} в ${hh}:${min}`;
+      }
+
+      function makePromoCode(prefix, attemptNum) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let rnd = "";
+        for (let i = 0; i < 4; i++) {
+          rnd += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return `${prefix}-${attemptNum}${rnd}`;
+      }
+
+      function pickWeightedSector() {
+        const total = SECTORS.reduce((s, item) => s + item.weight, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < SECTORS.length; i++) {
+          if (r < SECTORS[i].weight) return i;
+          r -= SECTORS[i].weight;
+        }
+        return 0;
+      }
+
+      function copyText(text, btnEl, defaultLabel) {
+        const done = () => {
+          if (btnEl) {
+            btnEl.textContent = "✓ Скопировано";
+            setTimeout(() => { btnEl.textContent = defaultLabel; }, 1600);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (cb) cb();
+      }
+
+      function renderUI() {
+        const available = state.queue.length;
+        spinsCountBadge.textContent = String(available);
+        spinsCountBadge.classList.toggle("zero", available === 0);
+
+        soundToggle.textContent = state.soundOn ? "🔊 Звук вкл" : "🔇 Звук выкл";
+        wheelRotor.style.transform = `rotate(${state.currentAngle}deg)`;
+
+        if (isSpinning) {
+          centerSpinBtn.disabled = true;
+          mainSpinBtn.disabled = true;
+          mainSpinText.textContent = "Колесо вращается...";
+        } else if (available > 0) {
+          centerSpinBtn.disabled = false;
+          mainSpinBtn.disabled = false;
+          const nextSrc = state.queue[0].source;
+          mainSpinText.textContent = nextSrc === "Бесплатная"
+            ? "Крутить колесо бесплатно"
+            : `Крутить колесо (${nextSrc})`;
+        } else {
+          centerSpinBtn.disabled = true;
+          mainSpinBtn.disabled = true;
+          mainSpinText.textContent = "Попытки закончились — введите ключ";
+        }
+
+        trackerCounter.textContent = `${state.history.length} пройдено`;
+        trackerRow.innerHTML = "";
+
+        state.history.forEach((item) => {
+          const chip = document.createElement("div");
+          chip.className = "track-chip done";
+          chip.innerHTML = `
+            <div class="track-head">Попытка №${item.attempt} • ${item.source}</div>
+            <div class="track-prize">${item.label}</div>
+            <div class="track-meta">${item.promo} • ${item.datetime}</div>
+          `;
+          trackerRow.appendChild(chip);
+        });
+
+        state.queue.forEach((q, idx) => {
+          const num = state.history.length + idx + 1;
+          const chip = document.createElement("div");
+          chip.className = "track-chip ready";
+          chip.innerHTML = `
+            <div class="track-head">Попытка №${num} • Готова</div>
+            <div class="track-prize">${q.source}</div>
+            <div class="track-meta">Нажмите «СТАРТ»</div>
+          `;
+          trackerRow.appendChild(chip);
+        });
+
+        const addSlot = document.createElement("div");
+        addSlot.className = "track-chip add-slot";
+        addSlot.innerHTML = `<div>+ Добавить ключ</div><div style="font-size:11px;font-weight:500;color:#64748B;margin-top:2px;">Ещё 1–2 попытки</div>`;
+        addSlot.addEventListener("click", () => {
+          document.getElementById("keySection").scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => keyInput.focus(), 250);
+        });
+        trackerRow.appendChild(addSlot);
+
+        if (state.history.length === 0) {
+          bonusesList.innerHTML = `
+            <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px 0;">
+              Пока нет выигрышей — нажмите «Крутить колесо бесплатно»!
+            </div>
+          `;
+        } else {
+          bonusesList.innerHTML = "";
+          [...state.history].reverse().forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "bonus-item";
+            row.innerHTML = `
+              <div>
+                <div class="bonus-title">${item.full}</div>
+                <div class="bonus-sub">Попытка №${item.attempt} (${item.source}) • ${item.datetime}</div>
+                <span class="code-pill">${item.promo}</span>
+              </div>
+              <button type="button" class="copy-mini">Копировать</button>
+            `;
+            const copyBtn = row.querySelector(".copy-mini");
+            copyBtn.addEventListener("click", () => {
+              const txt = `Бонус к ПВХ-брудеру: ${item.full}
+Промокод: ${item.promo}
+Попытка №${item.attempt} (${item.source})
+Дата и время: ${item.datetime}`;
+              copyText(txt, copyBtn, "Копировать");
+            });
+            bonusesList.appendChild(row);
+          });
+        }
+      }
+
+      function spinWheel() {
+        if (isSpinning || state.queue.length === 0) return;
+
+        isSpinning = true;
+        const currentSpin = state.queue.shift();
+        const attemptNum = state.history.length + 1;
+        const winIndex = pickWeightedSector();
+        const sector = SECTORS[winIndex];
+
+        const sectorCenter = winIndex * 45 + 22.5;
+        const jitter = (Math.random() - 0.5) * 24;
+        const desiredMod = (360 - sectorCenter + jitter + 360) % 360;
+        const currentMod = ((state.currentAngle % 360) + 360) % 360;
+        const deltaToTarget = (desiredMod - currentMod + 360) % 360;
+        const fullSpins = 6 * 360;
+        const startAngle = state.currentAngle;
+        const targetAngle = startAngle + fullSpins + deltaToTarget;
+
+        const duration = 4400;
+        const startTime = performance.now();
+        let lastTickStep = Math.floor(startAngle / 45);
+
+        renderUI();
+
+        function frame(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(elapsed / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 4.2);
+          const angle = startAngle + (targetAngle - startAngle) * ease;
+          wheelRotor.style.transform = `rotate(${angle}deg)`;
+
+          const currentStep = Math.floor(angle / 45);
+          if (currentStep !== lastTickStep) {
+            lastTickStep = currentStep;
+            playTick();
+            wheelPointer.classList.remove("tick");
+            void wheelPointer.offsetWidth;
+            wheelPointer.classList.add("tick");
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            state.currentAngle = targetAngle % 360;
+            isSpinning = false;
+
+            const datetime = formatNow();
+            const promo = makePromoCode(sector.prefix, attemptNum);
+            const record = {
+              attempt: attemptNum,
+              source: currentSpin.source,
+              label: sector.label,
+              full: sector.full,
+              promo,
+              datetime
+            };
+            state.history.push(record);
+            saveState();
+
+            // Записываем прокрутку и приз в Google Таблицу
+            sendToSheet({
+              type: "spin",
+              attempt: attemptNum,
+              source: currentSpin.source,
+              prize: sector.full,
+              promo: promo
+            });
+
+            renderUI();
+            playWin();
+            showWinModal(record);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      function showWinModal(record) {
+        modalPrizeName.textContent = record.full;
+        modalPromoCode.textContent = record.promo;
+        modalMetaInfo.innerHTML = `Попытка №${record.attempt} (${record.source})<br />Дата и время: ${record.datetime}`;
+        lastCouponText = `🎁 Купон к заказу ПВХ-брудера:
+Приз: ${record.full}
+Промокод: ${record.promo}
+Попытка №${record.attempt} (${record.source})
+Дата и время: ${record.datetime}`;
+        winModal.classList.add("open");
+      }
+
+      centerSpinBtn.addEventListener("click", spinWheel);
+      mainSpinBtn.addEventListener("click", spinWheel);
+
+      soundToggle.addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        renderUI();
+      });
+
+      function handleActivateKey() {
+        const res = validateAccessKey(keyInput.value);
+        if (!res.valid) {
+          keyMsg.className = "msg-line err";
+          keyMsg.textContent = res.reason;
+          return;
+        }
+        state.usedKeys.push(res.code);
+        for (let i = 0; i < res.spins; i++) {
+          const label = res.spins > 1 ? `Ключ ${res.code} (${i + 1}/${res.spins})` : `Ключ ${res.code}`;
+          state.queue.push({ source: label });
+        }
+        saveState();
+        keyInput.value = "";
+        keyMsg.className = "msg-line ok";
+        keyMsg.textContent = `✓ Ключ активирован! Добавлено вращений: +${res.spins}`;
+        renderUI();
+      }
+
+      activateKeyBtn.addEventListener("click", handleActivateKey);
+      keyInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleActivateKey();
+      });
+
+      copyFullCouponBtn.addEventListener("click", () => {
+        copyText(lastCouponText, copyFullCouponBtn, "📋 Скопировать весь купон для мастера");
+      });
+
+      closeWinModalBtn.addEventListener("click", () => {
+        winModal.classList.remove("open");
+      });
+
+      winModal.addEventListener("click", (e) => {
+        if (e.target === winModal) winModal.classList.remove("open");
+      });
+
+      // Secret Master Panel Trigger
+      let logoClicks = 0;
+      let logoClickTimer = null;
+      let logoHoldTimer = null;
+
+      function openAdminModal() {
+        adminPinInput.value = "";
+        adminPinMsg.textContent = "";
+        adminPinView.style.display = "block";
+        adminPanelView.style.display = "none";
+        generatedKeyArea.style.display = "none";
+        adminModal.classList.add("open");
+        setTimeout(() => adminPinInput.focus(), 150);
+      }
+
+      brandLogo.addEventListener("click", () => {
+        logoClicks++;
+        clearTimeout(logoClickTimer);
+        if (logoClicks >= 3) {
+          logoClicks = 0;
+          openAdminModal();
+        } else {
+          logoClickTimer = setTimeout(() => { logoClicks = 0; }, 700);
+        }
+      });
+
+      brandLogo.addEventListener("pointerdown", () => {
+        logoHoldTimer = setTimeout(() => {
+          logoClicks = 0;
+          openAdminModal();
+        }, 1500);
+      });
+
+      ["pointerup", "pointerleave", "pointercancel"].forEach((evt) => {
+        brandLogo.addEventListener(evt, () => clearTimeout(logoHoldTimer));
+      });
+
+      closeAdminBtn.addEventListener("click", () => {
+        adminModal.classList.remove("open");
+      });
+
+      adminModal.addEventListener("click", (e) => {
+        if (e.target === adminModal) adminModal.classList.remove("open");
+      });
+
+      function checkAdminPin() {
+        if (adminPinInput.value.trim() === MASTER_CONFIG.pin) {
+          adminPinView.style.display = "none";
+          adminPanelView.style.display = "block";
+          adminOddsBody.innerHTML = SECTORS.map(
+            (s) => `<tr><td>${s.full}</td><td><strong>${s.weight}%</strong></td></tr>`
+          ).join("");
+          loadPrivateStats();
+        } else {
+          adminPinMsg.textContent = "Неверный PIN-код";
+        }
+      }
+
+      adminLoginBtn.addEventListener("click", checkAdminPin);
+      adminPinInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkAdminPin();
+      });
+
+      refreshStatsBtn.addEventListener("click", loadPrivateStats);
+
+      function showGeneratedKey(spins) {
+        const key = generateAccessKey(spins);
+        generatedKeyText.textContent = key;
+        generatedKeyArea.style.display = "flex";
+      }
+
+      genKey1Btn.addEventListener("click", () => showGeneratedKey(1));
+      genKey2Btn.addEventListener("click", () => showGeneratedKey(2));
+
+      copyGenKeyBtn.addEventListener("click", () => {
+        copyText(generatedKeyText.textContent, copyGenKeyBtn, "Скопировать");
+      });
+
+      adminAddTestSpinBtn.addEventListener("click", () => {
+        state.queue.push({ source: "Тест мастера" });
+        saveState();
+        renderUI();
+        adminModal.classList.remove("open");
+      });
+
+      adminResetLocalBtn.addEventListener("click", () => {
+        const keepCounted = state.visitorCounted;
+        state = defaultState();
+        state.visitorCounted = keepCounted;
+        saveState();
+        renderUI();
+        adminModal.classList.remove("open");
+      });
+
+      // Init
+      setupContacts();
+      renderUI();
+      trackPageVisit();
+    })();
+  </script>
+</body>
+</html>
