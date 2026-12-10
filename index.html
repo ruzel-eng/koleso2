@@ -1,3 +1,7 @@
+Готово! В код ниже уже вшиты ваши актуальные контакты вместо Telegram и старого номера:
+ * WhatsApp: 89378514111 ([https://wa.me/79378514111?text=](https://wa.me/79378514111?text=)... — сообщение с призом и промокодом подставляется само).
+ * MAX (Макс): [https://max.ru/u/f9LHodD0cOI4ELoP-ftLiGJOYeTmKPfkzvmsA3e2a9BFXXf6MJ-H0HG-wbQ](https://max.ru/u/f9LHodD0cOI4ELoP-ftLiGJOYeTmKPfkzvmsA3e2a9BFXXf6MJ-H0HG-wbQ) — при нажатии на кнопку MAX текст купона автоматически копируется в буфер обмена и сразу открывается ваш чат, чтобы клиенту оставалось только нажать «Вставить» и отправить.
+Скопируйте весь код целиком и замените им содержимое index.html в репозитории koleso2:
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -271,6 +275,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+      text-decoration: none;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
@@ -285,6 +290,16 @@
       cursor: not-allowed;
     }
 
+    .btn-wa-big {
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-max-big {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.26);
+    }
+
     .sub-note {
       text-align: center;
       font-size: 12px;
@@ -292,9 +307,9 @@
       margin-top: 10px;
     }
 
-    /* Horizontal Tracker Row */
+    /* Section Title */
     .section-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       margin: 0 0 10px;
       display: flex;
@@ -302,79 +317,153 @@
       justify-content: space-between;
     }
 
-    .tracker-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: thin;
+    /* Brooder Showcase Cards */
+    .models-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .track-chip {
-      flex: 0 0 auto;
-      min-width: 156px;
-      max-width: 190px;
-      border-radius: 14px;
-      padding: 10px 11px;
+    @media (max-width: 420px) {
+      .models-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .model-card {
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 12px;
-    }
-
-    .track-chip.done {
-      background: #FFFBEB;
-      border-color: #FCD34D;
-    }
-
-    .track-chip.ready {
-      background: var(--success-bg);
-      border-color: #86EFAC;
-    }
-
-    .track-chip.add-slot {
-      border: 1.5px dashed #94A3B8;
-      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 13px 12px;
+      background: #FAFAFA;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .model-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .model-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .model-size {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .model-list {
+      margin: 0 0 12px;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .model-list li {
+      margin-bottom: 3px;
+    }
+
+    .model-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mini-send-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 800;
       text-align: center;
       cursor: pointer;
-      color: var(--accent-dark);
-      font-weight: 700;
-      min-width: 138px;
     }
 
-    .track-head {
+    .mini-send-btn.wa {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .mini-send-btn.max {
+      background: #4F46E5;
+      color: #FFFFFF;
+    }
+
+    /* Won Bonuses List */
+    .bonus-item {
+      border: 1.5px solid #FCD34D;
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #FFFBEB;
+    }
+
+    .bonus-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bonus-title {
       font-weight: 800;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .track-chip.done .track-head {
-      color: var(--accent-dark);
-    }
-
-    .track-chip.ready .track-head {
-      color: var(--success);
-    }
-
-    .track-prize {
-      font-weight: 700;
-      color: var(--text);
+      font-size: 15px;
       margin-bottom: 3px;
-      line-height: 1.3;
+      color: #0F172A;
     }
 
-    .track-meta {
-      font-size: 11px;
-      color: var(--text-muted);
+    .bonus-sub {
+      font-size: 12px;
+      color: #475569;
     }
 
-    /* Key Activation & Contact */
+    .code-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .bonus-send-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Key Activation */
     .key-box {
       border-top: 1px dashed var(--border);
       margin-top: 14px;
@@ -426,97 +515,11 @@
     .msg-line.ok { color: var(--success); }
     .msg-line.err { color: var(--danger); }
 
-    .contact-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 10px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .contact-btn.tg {
-      background: #EFF6FF;
-      border-color: #BFDBFE;
-      color: #1D4ED8;
-    }
-
-    .contact-btn.wa {
-      background: #F0FDF4;
-      border-color: #BBF7D0;
-      color: #15803D;
-    }
-
-    /* Won Bonuses List */
-    .bonus-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 8px;
-      background: #FAFAFA;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .bonus-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .bonus-title {
-      font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
-
-    .bonus-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .code-pill {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: var(--accent-light);
-      color: var(--accent-dark);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800;
-      font-size: 12px;
-    }
-
-    .copy-mini {
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -535,7 +538,7 @@
       border-radius: 22px;
       padding: 20px 18px;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
@@ -565,13 +568,13 @@
       letter-spacing: 0.06em;
       padding: 6px 14px;
       border-radius: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .coupon-meta {
       font-size: 12px;
       color: #475569;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .modal-actions {
@@ -586,8 +589,8 @@
       background: var(--surface-soft);
       color: var(--text);
       border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
+      padding: 11px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -622,7 +625,6 @@
       color: #14532D;
     }
 
-    /* Private Owner Analytics Cards */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -677,7 +679,7 @@
     <!-- Hero -->
     <div class="hero">
       <h1>Колесо бонусов к ПВХ-брудеру</h1>
-      <p>Испытайте удачу бесплатно: выиграйте <strong>поилку, кормушку, лампу, упаковку для ТК</strong> или <strong>скидку до 10%</strong> на модели Medium и Standard!</p>
+      <p>Крутите бесплатно и заберите <strong>скидку до 10%</strong> или <strong>подарок к заказу</strong> (поилка, кормушка, лампа, упаковка для ТК)</p>
     </div>
 
     <!-- Main Wheel Card -->
@@ -734,90 +736,125 @@
       </button>
 
       <div class="sub-note">
-        1 бесплатная попытка при первом входе • Действует при заказе ПВХ-брудера (1 промокод на выбор)
-      </div>
-
-      <!-- Horizontal Tracker Row -->
-      <div style="margin-top: 16px;">
-        <div class="section-title">
-          <span>Ваши попытки и ключи</span>
-          <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="trackerCounter">0 пройдено</span>
-        </div>
-        <div class="tracker-row" id="trackerRow"></div>
-      </div>
-
-      <!-- Key Activation & Direct Contact -->
-      <div class="key-box" id="keySection">
-        <div class="section-title" style="margin-bottom: 4px;">
-          <span>🔑 Дополнительная попытка по ключу</span>
-        </div>
-        <div style="font-size: 12px; color: var(--text-muted);">
-          Хотите ещё вращение? Напишите мастеру, получите одноразовый ключ доступа и активируйте его ниже:
-        </div>
-
-        <div class="key-row">
-          <input type="text" class="key-input" id="keyInput" placeholder="Например: KEY1-7A9C2" autocomplete="off" />
-          <button type="button" class="key-btn" id="activateKeyBtn">Активировать</button>
-        </div>
-        <div class="msg-line" id="keyMsg"></div>
-
-        <div class="contact-actions">
-          <a class="contact-btn tg" id="tgLink" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">
-            ✈️ Написать в Telegram
-          </a>
-          <a class="contact-btn wa" id="waLink" href="https://wa.me/79000000000" target="_blank" rel="noopener">
-            💬 Написать в WhatsApp
-          </a>
-        </div>
+        Бесплатный розыгрыш без регистрации • Бонус закрепляется за вами в переписке с мастером
       </div>
     </div>
 
     <!-- Won Bonuses History -->
-    <div class="card">
+    <div class="card" id="myBonusesCard">
       <div class="section-title">
-        <span>🎁 Мои бонусы к заказу</span>
-        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">1 промокод на заказ</span>
+        <span>🎁 Ваш выигрыш к заказу</span>
+        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">1 бонус на заказ</span>
       </div>
       <div id="bonusesList">
         <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px 0;">
-          Пока нет выигрышей — нажмите «Крутить колесо бесплатно»!
+          Нажмите «Крутить колесо бесплатно», чтобы узнать свой приз!
         </div>
+      </div>
+    </div>
+
+    <!-- Brooder Models Showcase (Direct Order CTA) -->
+    <div class="card">
+      <div class="section-title">
+        <span>🏠 ПВХ-брудеры от производителя</span>
+        <span style="font-size: 11px; color: var(--success); font-weight: 700;">Отправка ТК по РФ</span>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 12px;">
+        Подходят для цыплят, перепелят, утят и гусят. Влагостойкий белый ПВХ легко моется и не впитывает запахи. Выберите удобный мессенджер — расчёт цены с вашим бонусом подставится автоматически:
+      </p>
+
+      <div class="models-grid">
+        <!-- Medium -->
+        <div class="model-card">
+          <div>
+            <span class="model-tag">Хит продаж</span>
+            <div class="model-name">Брудер Medium</div>
+            <div class="model-size">Размер: 80 × 60 × 58 см</div>
+            <ul class="model-list">
+              <li>Терморегулятор и освещение</li>
+              <li>Выдвижной П-образный поддон</li>
+              <li>Съёмная сетка пола и смотровое окно</li>
+            </ul>
+          </div>
+          <div class="model-cta-row">
+            <a class="mini-send-btn wa" id="waMediumBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="mini-send-btn max" id="maxMediumBtn" href="#" target="_blank" rel="noopener">💜 MAX</a>
+          </div>
+        </div>
+
+        <!-- Standard -->
+        <div class="model-card">
+          <div>
+            <span class="model-tag">Увеличенный</span>
+            <div class="model-name">Брудер Standard</div>
+            <div class="model-size">Размер: 100 × 60 × 58 см</div>
+            <ul class="model-list">
+              <li>Вмещает больше поголовья</li>
+              <li>Терморегулятор, свет, поддон</li>
+              <li>Также делаем по вашим размерам</li>
+            </ul>
+          </div>
+          <div class="model-cta-row">
+            <a class="mini-send-btn wa" id="waStandardBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="mini-send-btn max" id="maxStandardBtn" href="#" target="_blank" rel="noopener">💜 MAX</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Key Activation -->
+      <div class="key-box" id="keySection">
+        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">
+          🔑 Есть промо-ключ от мастера на дополнительную попытку?
+        </div>
+        <div class="key-row">
+          <input type="text" class="key-input" id="keyInput" placeholder="Введите ключ (KEY1-...)" autocomplete="off" />
+          <button type="button" class="key-btn" id="activateKeyBtn">Ввод</button>
+        </div>
+        <div class="msg-line" id="keyMsg"></div>
       </div>
     </div>
   </div>
 
-  <!-- Win Modal (Coupon Ticket) -->
+  <!-- Win Modal (Direct 1-Click Send to Master) -->
   <div class="modal-backdrop" id="winModal">
     <div class="modal-card">
-      <div style="text-align: center; font-size: 13px; font-weight: 800; color: var(--accent-dark); text-transform: uppercase;">
-        Поздравляем! Ваш купон готов
+      <div style="text-align: center; font-size: 13px; font-weight: 800; color: var(--success); text-transform: uppercase;">
+        🎉 Поздравляем! Ваш бонус выпал
       </div>
 
       <div class="coupon-ticket">
-        <div class="coupon-prize" id="modalPrizeName">Поилка в подарок к брудеру</div>
-        <div class="coupon-code" id="modalPromoCode">BRU-1234</div>
+        <div class="coupon-prize" id="modalPrizeName">Скидка 5% на ПВХ-брудер</div>
+        <div class="coupon-code" id="modalPromoCode">SK5-1AB2C</div>
         <div class="coupon-meta" id="modalMetaInfo">
-          Попытка №1 (Бесплатная)<br />
-          Дата и время: 09.12.2026 в 12:00
+          Зафиксирован: 10.12.2026 в 12:00
         </div>
       </div>
 
-      <div style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 12px;">
-        Сделайте скриншот купона или скопируйте его и отправьте мастеру при заказе ПВХ-брудера (к одному заказу применяется 1 лучший бонус на выбор).
+      <div style="font-size: 13px; color: var(--text); text-align: center; margin-bottom: 12px; font-weight: 600;">
+        Отправьте купон мастеру в 1 нажатие, чтобы закрепить бонус за собой и узнать стоимость брудера:
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="main-btn" id="copyFullCouponBtn" style="padding: 13px; font-size: 14px;">
-          📋 Скопировать весь купон для мастера
+        <a class="main-btn btn-wa-big" id="modalSendWaBtn" href="#" target="_blank" rel="noopener" style="padding: 14px; font-size: 15px;">
+          💬 Забрать бонус в WhatsApp
+        </a>
+        <a class="main-btn btn-max-big" id="modalSendMaxBtn" href="#" target="_blank" rel="noopener" style="padding: 14px; font-size: 15px;">
+          💜 Забрать бонус в MAX
+        </a>
+        <div style="font-size: 11px; color: var(--text-muted); text-align: center;">
+          При переходе в MAX текст купона автоматически скопируется — просто вставьте его в чат
+        </div>
+        <button type="button" class="btn-secondary" id="copyFullCouponBtn">
+          📋 Просто скопировать текст купона
         </button>
-        <button type="button" class="btn-secondary" id="closeWinModalBtn">
-          Понятно, закрыть
+        <button type="button" class="btn-secondary" id="closeWinModalBtn" style="background: transparent; border: none; color: var(--text-muted); padding: 6px;">
+          Закрыть окно
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Master Admin Modal (Only visible after 3 taps/hold + PIN) -->
+  <!-- Master Admin Modal (3 taps/hold on logo + PIN) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
@@ -825,10 +862,9 @@
         <button type="button" class="copy-mini" id="closeAdminBtn">✕</button>
       </div>
 
-      <!-- PIN Gate -->
       <div id="adminPinView">
         <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">
-          Введите PIN-код мастера для доступа к статистике посетителей и генератору ключей:
+          Введите PIN-код мастера:
         </div>
         <div class="key-row">
           <input type="password" inputmode="numeric" class="key-input" id="adminPinInput" placeholder="PIN мастера" />
@@ -837,16 +873,11 @@
         <div class="msg-line err" id="adminPinMsg"></div>
       </div>
 
-      <!-- Admin Controls -->
       <div id="adminPanelView" style="display: none;">
-        <!-- Private Analytics Section -->
         <div style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <span style="font-size: 13px; font-weight: 800;">📊 Счётчик посетителей и игр</span>
             <button type="button" class="copy-mini" id="refreshStatsBtn" style="padding: 4px 8px; font-size: 11px;">↻ Обновить</button>
-          </div>
-          <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-            Синхронизация с Firebase (brudery-kra) в реальном времени.
           </div>
 
           <div class="stats-grid">
@@ -865,7 +896,6 @@
           </div>
           <div id="statsStatusNote" style="font-size: 11px; color: var(--text-muted); text-align: center;"></div>
 
-          <!-- Recent Wins History from Firebase -->
           <div style="margin-top: 10px;">
             <div style="font-size: 12px; font-weight: 800;">🧾 Последние выигрыши клиентов:</div>
             <div class="recent-box">
@@ -881,9 +911,8 @@
           </div>
         </div>
 
-        <!-- Key Generator -->
         <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">
-          🔑 Сгенерировать одноразовый ключ для клиента:
+          🔑 Сгенерировать ключ на доп. попытки:
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
           <button type="button" class="main-btn" id="genKey1Btn" style="padding: 11px; font-size: 13px;">
@@ -929,22 +958,23 @@
       const MASTER_CONFIG = {
         pin: "89613707561",
         secretSalt: "BRUDER_PVC_2026_OK",
-        whatsappPhone: "79613707561",
+        whatsappPhone: "79378514111",
+        maxProfileUrl: "https://max.ru/u/f9LHodD0cOI4ELoP-ftLiGJOYeTmKPfkzvmsA3e2a9BFXXf6MJ-H0HG-wbQ",
         firebaseDbUrl: "https://brudery-kra-default-rtdb.firebaseio.com"
       };
 
-      const SECTORS = [
-        { label: "Поилка",      full: "Поилка в подарок к брудеру",                   weight: 10, prefix: "POI" },
-        { label: "Скидка 5%",   full: "Скидка 5% на ПВХ-брудер",                      weight: 42, prefix: "SK5" },
-        { label: "Кормушка",    full: "Кормушка в подарок к брудеру",                 weight: 9,  prefix: "KOR" },
-        { label: "Лампа",       full: "Запасная лампа обогрева в подарок",            weight: 4,  prefix: "LMP" },
-        { label: "Упаковка ТК", full: "Бесплатная защитная упаковка для отправки ТК", weight: 3,  prefix: "UPK" },
-        { label: "Скидка 10%",  full: "Скидка 10% на ПВХ-брудер",                     weight: 28, prefix: "S10" },
-        { label: "Термометр",   full: "Гигрометр-термометр в подарок",                weight: 3,  prefix: "TRM" },
+            const SECTORS = [
+        { label: "Поилка",      full: "Поилка в подарок к брудеру",                   weight: 3,  prefix: "POI" },
+        { label: "Скидка 5%",   full: "Скидка 5% на ПВХ-брудер",                      weight: 55, prefix: "SK5" },
+        { label: "Кормушка",    full: "Кормушка в подарок к брудеру",                 weight: 3,  prefix: "KOR" },
+        { label: "Лампа",       full: "Запасная лампа обогрева в подарок",            weight: 1,  prefix: "LMP" },
+        { label: "Упаковка ТК", full: "Бесплатная защитная упаковка для отправки ТК", weight: 1,  prefix: "UPK" },
+        { label: "Скидка 10%",  full: "Скидка 10% на ПВХ-брудер",                     weight: 35, prefix: "S10" },
+        { label: "Термометр",   full: "Гигрометр-термометр в подарок",                weight: 1,  prefix: "TRM" },
         { label: "СУПЕРПРИЗ",   full: "Суперприз: Поилка + кормушка + лампа",        weight: 1,  prefix: "SUP" }
       ];
 
-      const STORAGE_KEY = "bruder_wheel_state_v7";
+      const STORAGE_KEY = "bruder_wheel_state_v9";
 
       function defaultState() {
         return {
@@ -979,7 +1009,53 @@
       let lastCouponText = "";
 
       // ============================================================
-      // FIREBASE REALTIME DATABASE (счётчики и лог выигрышей)
+      // ССЫЛКИ ДЛЯ ОТПРАВКИ ЗАЯВКИ В WHATSAPP И MAX
+      // ============================================================
+      function buildWaUrl(text) {
+        const phone = (MASTER_CONFIG.whatsappPhone || "").replace(/\D/g, "");
+        return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      }
+
+      function buildCouponMessage(record) {
+        return `Здравствуйте! Я крутил(а) колесо бонусов для ПВХ-брудера.\n` +
+               `Мой бонус: ${record.full}\n` +
+               `Промокод: ${record.promo}\n` +
+               `Подскажите, пожалуйста, актуальную стоимость и сроки изготовления брудера с учётом этого бонуса?`;
+      }
+
+      function silentCopy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function updateModelLinks() {
+        const latest = state.history.length > 0 ? state.history[state.history.length - 1] : null;
+        const bonusNote = latest
+          ? `У меня есть промокод из колеса бонусов: ${latest.promo} (${latest.full}).`
+          : `Хочу узнать стоимость с бонусом из колеса.`;
+
+        const medText = `Здравствуйте! Интересует ПВХ-брудер Medium (80×60×58 см). ${bonusNote} Подскажите цену и доставку?`;
+        const stdText = `Здравствуйте! Интересует ПВХ-брудер Standard (100×60×58 см). ${bonusNote} Подскажите цену и доставку?`;
+
+        const waMed = document.getElementById("waMediumBtn");
+        const maxMed = document.getElementById("maxMediumBtn");
+        const waStd = document.getElementById("waStandardBtn");
+        const maxStd = document.getElementById("maxStandardBtn");
+
+        waMed.href = buildWaUrl(medText);
+        maxMed.href = MASTER_CONFIG.maxProfileUrl;
+        maxMed.onclick = () => silentCopy(medText);
+
+        waStd.href = buildWaUrl(stdText);
+        maxStd.href = MASTER_CONFIG.maxProfileUrl;
+        maxStd.onclick = () => silentCopy(stdText);
+      }
+
+      // ============================================================
+      // FIREBASE REALTIME DATABASE
       // ============================================================
       const FB_BASE = MASTER_CONFIG.firebaseDbUrl.replace(/\/+$/, "") + "/wheel_stats";
 
@@ -1048,7 +1124,7 @@
           uEl.textContent = "—";
           vEl.textContent = "—";
           sEl.textContent = "—";
-          noteEl.textContent = "Не удалось подключиться к Firebase (проверьте интернет или правила Rules).";
+          noteEl.textContent = "Нет связи с Firebase (проверьте интернет или Rules).";
         }
       }
 
@@ -1059,8 +1135,6 @@
       const mainSpinBtn = document.getElementById("mainSpinBtn");
       const mainSpinText = document.getElementById("mainSpinText");
       const spinsCountBadge = document.getElementById("spinsCountBadge");
-      const trackerRow = document.getElementById("trackerRow");
-      const trackerCounter = document.getElementById("trackerCounter");
       const keyInput = document.getElementById("keyInput");
       const activateKeyBtn = document.getElementById("activateKeyBtn");
       const keyMsg = document.getElementById("keyMsg");
@@ -1071,6 +1145,8 @@
       const modalPrizeName = document.getElementById("modalPrizeName");
       const modalPromoCode = document.getElementById("modalPromoCode");
       const modalMetaInfo = document.getElementById("modalMetaInfo");
+      const modalSendWaBtn = document.getElementById("modalSendWaBtn");
+      const modalSendMaxBtn = document.getElementById("modalSendMaxBtn");
       const copyFullCouponBtn = document.getElementById("copyFullCouponBtn");
       const closeWinModalBtn = document.getElementById("closeWinModalBtn");
 
@@ -1091,18 +1167,6 @@
       const adminOddsBody = document.getElementById("adminOddsBody");
       const adminAddTestSpinBtn = document.getElementById("adminAddTestSpinBtn");
       const adminResetLocalBtn = document.getElementById("adminResetLocalBtn");
-
-      function setupContacts() {
-        const tgLink = document.getElementById("tgLink");
-        const waLink = document.getElementById("waLink");
-        const askText = encodeURIComponent("Здравствуйте! Хочу получить дополнительный ключ на 1 или 2 попытки в колесе бонусов для ПВХ-брудера.");
-        if (MASTER_CONFIG.telegramUsername && MASTER_CONFIG.telegramUsername !== "YOUR_TELEGRAM_USERNAME") {
-          tgLink.href = "https://t.me/" + MASTER_CONFIG.telegramUsername.replace(/^@/, "") + "?text=" + askText;
-        }
-        if (MASTER_CONFIG.whatsappPhone && MASTER_CONFIG.whatsappPhone !== "79000000000") {
-          waLink.href = "https://wa.me/" + MASTER_CONFIG.whatsappPhone.replace(/\D/g, "") + "?text=" + askText;
-        }
-      }
 
       let audioCtx = null;
       function playTick() {
@@ -1263,74 +1327,48 @@
         } else {
           centerSpinBtn.disabled = true;
           mainSpinBtn.disabled = true;
-          mainSpinText.textContent = "Попытки закончились — введите ключ";
+          mainSpinText.textContent = "Попытка использована — заберите бонус ниже";
         }
-
-        trackerCounter.textContent = `${state.history.length} пройдено`;
-        trackerRow.innerHTML = "";
-
-        state.history.forEach((item) => {
-          const chip = document.createElement("div");
-          chip.className = "track-chip done";
-          chip.innerHTML = `
-            <div class="track-head">Попытка №${item.attempt} • ${item.source}</div>
-            <div class="track-prize">${item.label}</div>
-            <div class="track-meta">${item.promo} • ${item.datetime}</div>
-          `;
-          trackerRow.appendChild(chip);
-        });
-
-        state.queue.forEach((q, idx) => {
-          const num = state.history.length + idx + 1;
-          const chip = document.createElement("div");
-          chip.className = "track-chip ready";
-          chip.innerHTML = `
-            <div class="track-head">Попытка №${num} • Готова</div>
-            <div class="track-prize">${q.source}</div>
-            <div class="track-meta">Нажмите «СТАРТ»</div>
-          `;
-          trackerRow.appendChild(chip);
-        });
-
-        const addSlot = document.createElement("div");
-        addSlot.className = "track-chip add-slot";
-        addSlot.innerHTML = `<div>+ Добавить ключ</div><div style="font-size:11px;font-weight:500;color:#64748B;margin-top:2px;">Ещё 1–2 попытки</div>`;
-        addSlot.addEventListener("click", () => {
-          document.getElementById("keySection").scrollIntoView({ behavior: "smooth", block: "center" });
-          setTimeout(() => keyInput.focus(), 250);
-        });
-        trackerRow.appendChild(addSlot);
 
         if (state.history.length === 0) {
           bonusesList.innerHTML = `
             <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px 0;">
-              Пока нет выигрышей — нажмите «Крутить колесо бесплатно»!
+              Нажмите «Крутить колесо бесплатно», чтобы узнать свой приз!
             </div>
           `;
         } else {
           bonusesList.innerHTML = "";
           [...state.history].reverse().forEach((item) => {
+            const msg = buildCouponMessage(item);
             const row = document.createElement("div");
             row.className = "bonus-item";
             row.innerHTML = `
-              <div>
-                <div class="bonus-title">${item.full}</div>
-                <div class="bonus-sub">Попытка №${item.attempt} (${item.source}) • ${item.datetime}</div>
-                <span class="code-pill">${item.promo}</span>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div class="bonus-title">${item.full}</div>
+                  <div class="bonus-sub">Попытка №${item.attempt} • ${item.datetime}</div>
+                  <span class="code-pill">${item.promo}</span>
+                </div>
+                <button type="button" class="copy-mini">Копировать</button>
               </div>
-              <button type="button" class="copy-mini">Копировать</button>
+              <div class="bonus-send-grid">
+                <a class="mini-send-btn wa" href="${buildWaUrl(msg)}" target="_blank" rel="noopener">💬 Отправить в WhatsApp</a>
+                <a class="mini-send-btn max" href="${MASTER_CONFIG.maxProfileUrl}" target="_blank" rel="noopener">💜 Отправить в MAX</a>
+              </div>
             `;
             const copyBtn = row.querySelector(".copy-mini");
             copyBtn.addEventListener("click", () => {
-              const txt = `Бонус к ПВХ-брудеру: ${item.full}
-Промокод: ${item.promo}
-Попытка №${item.attempt} (${item.source})
-Дата и время: ${item.datetime}`;
-              copyText(txt, copyBtn, "Копировать");
+              copyText(msg, copyBtn, "Копировать");
+            });
+            const maxBtn = row.querySelector(".mini-send-btn.max");
+            maxBtn.addEventListener("click", () => {
+              silentCopy(msg);
             });
             bonusesList.appendChild(row);
           });
         }
+
+        updateModelLinks();
       }
 
       function spinWheel() {
@@ -1392,7 +1430,6 @@
             state.history.push(record);
             saveState();
 
-            // Запись прокрутки и выигрыша в Firebase
             fbPushEvent("spins", {
               t: Date.now(),
               dt: datetime,
@@ -1414,14 +1451,16 @@
       function showWinModal(record) {
         modalPrizeName.textContent = record.full;
         modalPromoCode.textContent = record.promo;
-        modalMetaInfo.innerHTML = `Попытка №${record.attempt} (${record.source})<br />Дата и время: ${record.datetime}`;
-        lastCouponText = `🎁 Купон к заказу ПВХ-брудера:
-Приз: ${record.full}
-Промокод: ${record.promo}
-Попытка №${record.attempt} (${record.source})
-Дата и время: ${record.datetime}`;
+        modalMetaInfo.textContent = `Попытка №${record.attempt} • ${record.datetime}`;
+        lastCouponText = buildCouponMessage(record);
+        modalSendWaBtn.href = buildWaUrl(lastCouponText);
+        modalSendMaxBtn.href = MASTER_CONFIG.maxProfileUrl;
         winModal.classList.add("open");
       }
+
+      modalSendMaxBtn.addEventListener("click", () => {
+        silentCopy(lastCouponText);
+      });
 
       centerSpinBtn.addEventListener("click", spinWheel);
       mainSpinBtn.addEventListener("click", spinWheel);
@@ -1457,7 +1496,7 @@
       });
 
       copyFullCouponBtn.addEventListener("click", () => {
-        copyText(lastCouponText, copyFullCouponBtn, "📋 Скопировать весь купон для мастера");
+        copyText(lastCouponText, copyFullCouponBtn, "📋 Просто скопировать текст купона");
       });
 
       closeWinModalBtn.addEventListener("click", () => {
@@ -1563,10 +1602,10 @@
       });
 
       // Init
-      setupContacts();
       renderUI();
       trackPageVisit();
     })();
   </script>
 </body>
 </html>
+
