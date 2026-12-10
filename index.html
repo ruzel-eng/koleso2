@@ -530,7 +530,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: #FFFFFF;
       border-radius: 22px;
       padding: 20px 18px;
@@ -595,14 +595,15 @@
     .admin-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
-      margin-top: 8px;
+      font-size: 11px;
+      margin-top: 6px;
     }
 
     .admin-table th, .admin-table td {
       border-bottom: 1px solid var(--border);
       padding: 6px 4px;
       text-align: left;
+      vertical-align: top;
     }
 
     .generated-key-box {
@@ -649,6 +650,16 @@
       color: var(--text-muted);
       margin-top: 3px;
       font-weight: 600;
+    }
+
+    .recent-box {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      background: #FAFAFA;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -751,10 +762,10 @@
         <div class="msg-line" id="keyMsg"></div>
 
         <div class="contact-actions">
-          <a class="contact-btn tg" id="tgLink" href="https://t.me/+79613707561" target="_blank" rel="noopener">
+          <a class="contact-btn tg" id="tgLink" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">
             ✈️ Написать в Telegram
           </a>
-          <a class="contact-btn wa" id="waLink" href="https://wa.me/79613707561" target="_blank" rel="noopener">
+          <a class="contact-btn wa" id="waLink" href="https://wa.me/79000000000" target="_blank" rel="noopener">
             💬 Написать в WhatsApp
           </a>
         </div>
@@ -820,7 +831,7 @@
           Введите PIN-код мастера для доступа к статистике посетителей и генератору ключей:
         </div>
         <div class="key-row">
-          <input type="password" inputmode="numeric" class="key-input" id="adminPinInput" placeholder="Введите PIN-код" />
+          <input type="password" inputmode="numeric" class="key-input" id="adminPinInput" placeholder="PIN мастера" />
           <button type="button" class="key-btn" id="adminLoginBtn">Войти</button>
         </div>
         <div class="msg-line err" id="adminPinMsg"></div>
@@ -835,7 +846,7 @@
             <button type="button" class="copy-mini" id="refreshStatsBtn" style="padding: 4px 8px; font-size: 11px;">↻ Обновить</button>
           </div>
           <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-            Данные из вашей Google Таблицы. Видно только вам после ввода PIN-кода.
+            Синхронизация с Firebase (brudery-kra) в реальном времени.
           </div>
 
           <div class="stats-grid">
@@ -853,6 +864,21 @@
             </div>
           </div>
           <div id="statsStatusNote" style="font-size: 11px; color: var(--text-muted); text-align: center;"></div>
+
+          <!-- Recent Wins History from Firebase -->
+          <div style="margin-top: 10px;">
+            <div style="font-size: 12px; font-weight: 800;">🧾 Последние выигрыши клиентов:</div>
+            <div class="recent-box">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Время</th><th>Приз</th><th>Промокод</th></tr>
+                </thead>
+                <tbody id="recentWinsBody">
+                  <tr><td colspan="3" style="color:var(--text-muted);">Загрузка...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <!-- Key Generator -->
@@ -901,14 +927,12 @@
       // НАСТРОЙКИ МАСТЕРА
       // ============================================================
       const MASTER_CONFIG = {
-        pin: "89613707561",                        // Твой личный PIN-код от статистики и ключей
-        secretSalt: "BRUDER_PVC_2026_OK",          // Секретная соль для проверки ключей
-        whatsappPhone: "79613707561",              // Номер WhatsApp в формате 79XXXXXXXXX
-        telegramUsername: "",                      // Если есть @ник в Telegram, впиши без @ (иначе откроет по номеру)
-        googleScriptUrl: "https://script.google.com/macros/s/AKfycbye9VIHdufDIu3SxptLAxqp5NUvznwN3AwUYnlM4rMAaintVwZ2Uh9Bvsx4P8bFME4b/exec"
+        pin: "89613707561",
+        secretSalt: "BRUDER_PVC_2026_OK",
+        whatsappPhone: "79613707561",
+        firebaseDbUrl: "https://brudery-kra-default-rtdb.firebaseio.com"
       };
 
-      // Шансы настроены так, чтобы чаще всего выпадали 5% и 10% (в сумме 70%)
       const SECTORS = [
         { label: "Поилка",      full: "Поилка в подарок к брудеру",                   weight: 10, prefix: "POI" },
         { label: "Скидка 5%",   full: "Скидка 5% на ПВХ-брудер",                      weight: 42, prefix: "SK5" },
@@ -920,7 +944,7 @@
         { label: "СУПЕРПРИЗ",   full: "Суперприз: Поилка + кормушка + лампа",        weight: 1,  prefix: "SUP" }
       ];
 
-      const STORAGE_KEY = "bruder_wheel_state_v5";
+      const STORAGE_KEY = "bruder_wheel_state_v7";
 
       function defaultState() {
         return {
@@ -955,27 +979,28 @@
       let lastCouponText = "";
 
       // ============================================================
-      // СКРЫТАЯ АНАЛИТИКА ЧЕРЕЗ GOOGLE ТАБЛИЦУ
+      // FIREBASE REALTIME DATABASE (счётчики и лог выигрышей)
       // ============================================================
-      function sendToSheet(payload) {
-        if (!MASTER_CONFIG.googleScriptUrl) return;
+      const FB_BASE = MASTER_CONFIG.firebaseDbUrl.replace(/\/+$/, "") + "/wheel_stats";
+
+      function fbPushEvent(path, data) {
         try {
-          fetch(MASTER_CONFIG.googleScriptUrl, {
+          fetch(`${FB_BASE}/${path}.json`, {
             method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
             keepalive: true
           }).catch(() => {});
         } catch (e) {}
       }
 
       function trackPageVisit() {
-        sendToSheet({ type: "visit" });
+        const now = Date.now();
+        fbPushEvent("visits", { t: now });
         if (!state.visitorCounted) {
           state.visitorCounted = true;
           saveState();
-          sendToSheet({ type: "unique" });
+          fbPushEvent("unique", { t: now });
         }
       }
 
@@ -984,25 +1009,46 @@
         const vEl = document.getElementById("statTotalVisits");
         const sEl = document.getElementById("statTotalSpins");
         const noteEl = document.getElementById("statsStatusNote");
+        const recentBody = document.getElementById("recentWinsBody");
 
         uEl.textContent = "...";
         vEl.textContent = "...";
         sEl.textContent = "...";
-        noteEl.textContent = "Загрузка данных из Google Таблицы...";
+        noteEl.textContent = "Загрузка из Firebase...";
 
         try {
-          const resp = await fetch(MASTER_CONFIG.googleScriptUrl, { method: "GET" });
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          const data = await resp.json();
-          uEl.textContent = typeof data.unique === "number" ? data.unique : 0;
-          vEl.textContent = typeof data.visits === "number" ? data.visits : 0;
-          sEl.textContent = typeof data.spins === "number" ? data.spins : 0;
+          const res = await fetch(`${FB_BASE}.json`, { method: "GET" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = (await res.json()) || {};
+
+          const uniqueCount = data.unique ? Object.keys(data.unique).length : 0;
+          const visitsCount = data.visits ? Object.keys(data.visits).length : 0;
+          const spinsObj = data.spins || {};
+          const spinsList = Object.values(spinsObj);
+          const spinsCount = spinsList.length;
+
+          uEl.textContent = uniqueCount;
+          vEl.textContent = visitsCount;
+          sEl.textContent = spinsCount;
           noteEl.textContent = "Обновлено: " + formatNow();
+
+          if (spinsCount === 0) {
+            recentBody.innerHTML = `<tr><td colspan="3" style="color:var(--text-muted);">Пока нет прокруток</td></tr>`;
+          } else {
+            const sorted = spinsList.sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 15);
+            recentBody.innerHTML = sorted.map((item) => `
+              <tr>
+                <td>${item.dt || "—"}<br><span style="color:var(--text-muted);">№${item.att || 1} (${item.src || ""})</span></td>
+                <td><strong>${item.prize || ""}</strong></td>
+                <td><code>${item.promo || ""}</code></td>
+              </tr>
+            `).join("");
+          }
         } catch (err) {
           uEl.textContent = "—";
           vEl.textContent = "—";
           sEl.textContent = "—";
-          noteEl.textContent = "Не удалось загрузить статистику. Проверьте доступ «Все» в настройках скрипта.";
+          noteEl.textContent = "Не удалось подключиться к Firebase (проверьте интернет или правила Rules).";
         }
       }
 
@@ -1050,12 +1096,10 @@
         const tgLink = document.getElementById("tgLink");
         const waLink = document.getElementById("waLink");
         const askText = encodeURIComponent("Здравствуйте! Хочу получить дополнительный ключ на 1 или 2 попытки в колесе бонусов для ПВХ-брудера.");
-        if (MASTER_CONFIG.telegramUsername) {
+        if (MASTER_CONFIG.telegramUsername && MASTER_CONFIG.telegramUsername !== "YOUR_TELEGRAM_USERNAME") {
           tgLink.href = "https://t.me/" + MASTER_CONFIG.telegramUsername.replace(/^@/, "") + "?text=" + askText;
-        } else if (MASTER_CONFIG.whatsappPhone) {
-          tgLink.href = "https://t.me/+" + MASTER_CONFIG.whatsappPhone.replace(/\D/g, "");
         }
-        if (MASTER_CONFIG.whatsappPhone) {
+        if (MASTER_CONFIG.whatsappPhone && MASTER_CONFIG.whatsappPhone !== "79000000000") {
           waLink.href = "https://wa.me/" + MASTER_CONFIG.whatsappPhone.replace(/\D/g, "") + "?text=" + askText;
         }
       }
@@ -1348,12 +1392,13 @@
             state.history.push(record);
             saveState();
 
-            // Записываем прокрутку и приз в Google Таблицу
-            sendToSheet({
-              type: "spin",
-              attempt: attemptNum,
-              source: currentSpin.source,
-              prize: sector.full,
+            // Запись прокрутки и выигрыша в Firebase
+            fbPushEvent("spins", {
+              t: Date.now(),
+              dt: datetime,
+              att: attemptNum,
+              src: currentSpin.source,
+              prize: sector.label,
               promo: promo
             });
 
