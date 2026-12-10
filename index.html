@@ -1,7 +1,3 @@
-Готово! В код ниже уже вшиты ваши актуальные контакты вместо Telegram и старого номера:
- * WhatsApp: 89378514111 ([https://wa.me/79378514111?text=](https://wa.me/79378514111?text=)... — сообщение с призом и промокодом подставляется само).
- * MAX (Макс): [https://max.ru/u/f9LHodD0cOI4ELoP-ftLiGJOYeTmKPfkzvmsA3e2a9BFXXf6MJ-H0HG-wbQ](https://max.ru/u/f9LHodD0cOI4ELoP-ftLiGJOYeTmKPfkzvmsA3e2a9BFXXf6MJ-H0HG-wbQ) — при нажатии на кнопку MAX текст купона автоматически копируется в буфер обмена и сразу открывается ваш чат, чтобы клиенту оставалось только нажать «Вставить» и отправить.
-Скопируйте весь код целиком и замените им содержимое index.html в репозитории koleso2:
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -58,7 +54,6 @@
       padding: 16px 14px 48px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -125,7 +120,6 @@
       color: var(--text);
     }
 
-    /* Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -135,7 +129,6 @@
       margin-bottom: 14px;
     }
 
-    /* Wheel Stage */
     .wheel-stage {
       position: relative;
       width: 312px;
@@ -170,7 +163,6 @@
       display: block;
     }
 
-    /* Pointer */
     .pointer-wrap {
       position: absolute;
       top: -14px;
@@ -194,7 +186,6 @@
       100% { transform: translateX(-50%) rotate(0deg); }
     }
 
-    /* Center Start Button */
     .center-start {
       position: absolute;
       top: 50%;
@@ -227,7 +218,6 @@
       cursor: not-allowed;
     }
 
-    /* Status & Main CTA */
     .spins-pill {
       display: flex;
       align-items: center;
@@ -307,7 +297,6 @@
       margin-top: 10px;
     }
 
-    /* Section Title */
     .section-title {
       font-size: 15px;
       font-weight: 800;
@@ -317,7 +306,6 @@
       justify-content: space-between;
     }
 
-    /* Brooder Showcase Cards */
     .models-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -407,7 +395,6 @@
       color: #FFFFFF;
     }
 
-    /* Won Bonuses List */
     .bonus-item {
       border: 1.5px solid #FCD34D;
       border-radius: 16px;
@@ -463,7 +450,6 @@
       white-space: nowrap;
     }
 
-    /* Key Activation */
     .key-box {
       border-top: 1px dashed var(--border);
       margin-top: 14px;
@@ -515,7 +501,6 @@
     .msg-line.ok { color: var(--success); }
     .msg-line.err { color: var(--danger); }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -667,7 +652,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Bar -->
     <div class="topbar">
       <div class="brand" id="brandLogo" title="БрудерБонус">
         <span class="brand-dot"></span>
@@ -676,13 +660,11 @@
       <button type="button" class="sound-btn" id="soundToggle">🔊 Звук вкл</button>
     </div>
 
-    <!-- Hero -->
     <div class="hero">
       <h1>Колесо бонусов к ПВХ-брудеру</h1>
       <p>Крутите бесплатно и заберите <strong>скидку до 10%</strong> или <strong>подарок к заказу</strong> (поилка, кормушка, лампа, упаковка для ТК)</p>
     </div>
 
-    <!-- Main Wheel Card -->
     <div class="card">
       <div class="wheel-stage">
         <div class="pointer-wrap" id="wheelPointer">
@@ -740,7 +722,6 @@
       </div>
     </div>
 
-    <!-- Won Bonuses History -->
     <div class="card" id="myBonusesCard">
       <div class="section-title">
         <span>🎁 Ваш выигрыш к заказу</span>
@@ -753,7 +734,6 @@
       </div>
     </div>
 
-    <!-- Brooder Models Showcase (Direct Order CTA) -->
     <div class="card">
       <div class="section-title">
         <span>🏠 ПВХ-брудеры от производителя</span>
@@ -764,7 +744,6 @@
       </p>
 
       <div class="models-grid">
-        <!-- Medium -->
         <div class="model-card">
           <div>
             <span class="model-tag">Хит продаж</span>
@@ -782,7 +761,6 @@
           </div>
         </div>
 
-        <!-- Standard -->
         <div class="model-card">
           <div>
             <span class="model-tag">Увеличенный</span>
@@ -801,7 +779,6 @@
         </div>
       </div>
 
-      <!-- Optional Key Activation -->
       <div class="key-box" id="keySection">
         <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">
           🔑 Есть промо-ключ от мастера на дополнительную попытку?
@@ -815,7 +792,6 @@
     </div>
   </div>
 
-  <!-- Win Modal (Direct 1-Click Send to Master) -->
   <div class="modal-backdrop" id="winModal">
     <div class="modal-card">
       <div style="text-align: center; font-size: 13px; font-weight: 800; color: var(--success); text-transform: uppercase;">
@@ -854,7 +830,6 @@
     </div>
   </div>
 
-  <!-- Master Admin Modal (3 taps/hold on logo + PIN) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
@@ -952,9 +927,6 @@
 
   <script>
     (function () {
-      // ============================================================
-      // НАСТРОЙКИ МАСТЕРА
-      // ============================================================
       const MASTER_CONFIG = {
         pin: "89613707561",
         secretSalt: "BRUDER_PVC_2026_OK",
@@ -963,7 +935,7 @@
         firebaseDbUrl: "https://brudery-kra-default-rtdb.firebaseio.com"
       };
 
-            const SECTORS = [
+      const SECTORS = [
         { label: "Поилка",      full: "Поилка в подарок к брудеру",                   weight: 3,  prefix: "POI" },
         { label: "Скидка 5%",   full: "Скидка 5% на ПВХ-брудер",                      weight: 55, prefix: "SK5" },
         { label: "Кормушка",    full: "Кормушка в подарок к брудеру",                 weight: 3,  prefix: "KOR" },
@@ -974,7 +946,7 @@
         { label: "СУПЕРПРИЗ",   full: "Суперприз: Поилка + кормушка + лампа",        weight: 1,  prefix: "SUP" }
       ];
 
-      const STORAGE_KEY = "bruder_wheel_state_v9";
+      const STORAGE_KEY = "bruder_wheel_state_v10";
 
       function defaultState() {
         return {
@@ -1008,9 +980,6 @@
       let isSpinning = false;
       let lastCouponText = "";
 
-      // ============================================================
-      // ССЫЛКИ ДЛЯ ОТПРАВКИ ЗАЯВКИ В WHATSAPP И MAX
-      // ============================================================
       function buildWaUrl(text) {
         const phone = (MASTER_CONFIG.whatsappPhone || "").replace(/\D/g, "");
         return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
@@ -1054,9 +1023,6 @@
         maxStd.onclick = () => silentCopy(stdText);
       }
 
-      // ============================================================
-      // FIREBASE REALTIME DATABASE
-      // ============================================================
       const FB_BASE = MASTER_CONFIG.firebaseDbUrl.replace(/\/+$/, "") + "/wheel_stats";
 
       function fbPushEvent(path, data) {
@@ -1128,7 +1094,6 @@
         }
       }
 
-      // DOM elements
       const wheelRotor = document.getElementById("wheelRotor");
       const wheelPointer = document.getElementById("wheelPointer");
       const centerSpinBtn = document.getElementById("centerSpinBtn");
@@ -1507,7 +1472,6 @@
         if (e.target === winModal) winModal.classList.remove("open");
       });
 
-      // Secret Master Panel Trigger
       let logoClicks = 0;
       let logoClickTimer = null;
       let logoHoldTimer = null;
@@ -1601,11 +1565,9 @@
         adminModal.classList.remove("open");
       });
 
-      // Init
       renderUI();
       trackPageVisit();
     })();
   </script>
 </body>
 </html>
-
