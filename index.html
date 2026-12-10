@@ -306,6 +306,23 @@
       justify-content: space-between;
     }
 
+    /* Timer Banner */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Brooder Showcase Cards */
     .models-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -553,7 +570,7 @@
       letter-spacing: 0.06em;
       padding: 6px 14px;
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .coupon-meta {
@@ -662,7 +679,7 @@
 
     <div class="hero">
       <h1>Колесо бонусов к ПВХ-брудеру</h1>
-      <p>Крутите бесплатно и заберите <strong>скидку до 10%</strong> или <strong>подарок к заказу</strong> (поилка, кормушка, лампа, упаковка для ТК)</p>
+      <p>Крутите бесплатно и заберите <strong>скидку до 10%</strong> или <strong>подарок к заказу</strong> на расчёт вашего брудера</p>
     </div>
 
     <div class="card">
@@ -718,13 +735,13 @@
       </button>
 
       <div class="sub-note">
-        Бесплатный розыгрыш без регистрации • Бонус закрепляется за вами в переписке с мастером
+        Выигранный бонус действует 24 часа • Отправьте его мастеру, чтобы зафиксировать за собой
       </div>
     </div>
 
     <div class="card" id="myBonusesCard">
       <div class="section-title">
-        <span>🎁 Ваш выигрыш к заказу</span>
+        <span>🎁 Ваш выигрыш к расчёту</span>
         <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">1 бонус на заказ</span>
       </div>
       <div id="bonusesList">
@@ -736,11 +753,11 @@
 
     <div class="card">
       <div class="section-title">
-        <span>🏠 ПВХ-брудеры от производителя</span>
+        <span>🏠 ПВХ-брудеры под ваши задачи</span>
         <span style="font-size: 11px; color: var(--success); font-weight: 700;">Отправка ТК по РФ</span>
       </div>
       <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 12px;">
-        Подходят для цыплят, перепелят, утят и гусят. Влагостойкий белый ПВХ легко моется и не впитывает запахи. Выберите удобный мессенджер — расчёт цены с вашим бонусом подставится автоматически:
+        Изготавливаем из влагостойкого белого ПВХ (легко моется, держит тепло) под любую птицу и поголовье. Выберите модель или напишите свои размеры — рассчитаем актуальную стоимость уже с вашим бонусом:
       </p>
 
       <div class="models-grid">
@@ -752,12 +769,12 @@
             <ul class="model-list">
               <li>Терморегулятор и освещение</li>
               <li>Выдвижной П-образный поддон</li>
-              <li>Съёмная сетка пола и смотровое окно</li>
+              <li>Съёмная сетка и смотровое окно</li>
             </ul>
           </div>
           <div class="model-cta-row">
-            <a class="mini-send-btn wa" id="waMediumBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
-            <a class="mini-send-btn max" id="maxMediumBtn" href="#" target="_blank" rel="noopener">💜 MAX</a>
+            <a class="mini-send-btn wa" id="waMediumBtn" href="#" target="_blank" rel="noopener">💬 Расчёт в WA</a>
+            <a class="mini-send-btn max" id="maxMediumBtn" href="#" target="_blank" rel="noopener">💜 Расчёт в MAX</a>
           </div>
         </div>
 
@@ -773,8 +790,8 @@
             </ul>
           </div>
           <div class="model-cta-row">
-            <a class="mini-send-btn wa" id="waStandardBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
-            <a class="mini-send-btn max" id="maxStandardBtn" href="#" target="_blank" rel="noopener">💜 MAX</a>
+            <a class="mini-send-btn wa" id="waStandardBtn" href="#" target="_blank" rel="noopener">💬 Расчёт в WA</a>
+            <a class="mini-send-btn max" id="maxStandardBtn" href="#" target="_blank" rel="noopener">💜 Расчёт в MAX</a>
           </div>
         </div>
       </div>
@@ -804,18 +821,21 @@
         <div class="coupon-meta" id="modalMetaInfo">
           Зафиксирован: 10.12.2026 в 12:00
         </div>
+        <div class="timer-pill" id="modalTimerPill">
+          ⏳ Бонус сгорит через: 23:59:59
+        </div>
       </div>
 
       <div style="font-size: 13px; color: var(--text); text-align: center; margin-bottom: 12px; font-weight: 600;">
-        Отправьте купон мастеру в 1 нажатие, чтобы закрепить бонус за собой и узнать стоимость брудера:
+        Отправьте купон мастеру сейчас, чтобы закрепить бонус и узнать актуальную стоимость брудера под вашу птицу:
       </div>
 
       <div class="modal-actions">
         <a class="main-btn btn-wa-big" id="modalSendWaBtn" href="#" target="_blank" rel="noopener" style="padding: 14px; font-size: 15px;">
-          💬 Забрать бонус в WhatsApp
+          💬 Закрепить бонус в WhatsApp
         </a>
         <a class="main-btn btn-max-big" id="modalSendMaxBtn" href="#" target="_blank" rel="noopener" style="padding: 14px; font-size: 15px;">
-          💜 Забрать бонус в MAX
+          💜 Закрепить бонус в MAX
         </a>
         <div style="font-size: 11px; color: var(--text-muted); text-align: center;">
           При переходе в MAX текст купона автоматически скопируется — просто вставьте его в чат
@@ -930,7 +950,7 @@
       const MASTER_CONFIG = {
         pin: "89613707561",
         secretSalt: "BRUDER_PVC_2026_OK",
-        whatsappPhone: "79378514111",
+        whatsappPhone: "79613707561",
         maxProfileUrl: "https://max.ru/u/f9LHodD0cOI4ELoP-ftLiGJOYeTmKPfkzvmsA3e2a9BFXXf6MJ-H0HG-wbQ",
         firebaseDbUrl: "https://brudery-kra-default-rtdb.firebaseio.com"
       };
@@ -946,7 +966,8 @@
         { label: "СУПЕРПРИЗ",   full: "Суперприз: Поилка + кормушка + лампа",        weight: 1,  prefix: "SUP" }
       ];
 
-      const STORAGE_KEY = "bruder_wheel_state_v10";
+      const STORAGE_KEY = "bruder_wheel_state_v11";
+      const BONUS_TTL_MS = 24 * 60 * 60 * 1000;
 
       function defaultState() {
         return {
@@ -980,6 +1001,31 @@
       let isSpinning = false;
       let lastCouponText = "";
 
+      function formatCountdown(expiresAt) {
+        if (!expiresAt) return "23:59:59";
+        const diff = Math.max(0, expiresAt - Date.now());
+        if (diff === 0) return "истёк (уточните у мастера)";
+        const totalSec = Math.floor(diff / 1000);
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        return `${h}:${m}:${s}`;
+      }
+
+      function tickTimers() {
+        const modalPill = document.getElementById("modalTimerPill");
+        if (modalPill && state.history.length > 0) {
+          const latest = state.history[state.history.length - 1];
+          modalPill.textContent = "⏳ Бонус сгорит через: " + formatCountdown(latest.expiresAt);
+        }
+        document.querySelectorAll("[data-expires-at]").forEach((el) => {
+          const exp = Number(el.getAttribute("data-expires-at"));
+          el.textContent = "⏳ Действует ещё: " + formatCountdown(exp);
+        });
+      }
+
+      setInterval(tickTimers, 1000);
+
       function buildWaUrl(text) {
         const phone = (MASTER_CONFIG.whatsappPhone || "").replace(/\D/g, "");
         return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
@@ -989,7 +1035,7 @@
         return `Здравствуйте! Я крутил(а) колесо бонусов для ПВХ-брудера.\n` +
                `Мой бонус: ${record.full}\n` +
                `Промокод: ${record.promo}\n` +
-               `Подскажите, пожалуйста, актуальную стоимость и сроки изготовления брудера с учётом этого бонуса?`;
+               `Хочу закрепить бонус и узнать актуальную стоимость и срок изготовления брудера.`;
       }
 
       function silentCopy(text) {
@@ -1004,10 +1050,10 @@
         const latest = state.history.length > 0 ? state.history[state.history.length - 1] : null;
         const bonusNote = latest
           ? `У меня есть промокод из колеса бонусов: ${latest.promo} (${latest.full}).`
-          : `Хочу узнать стоимость с бонусом из колеса.`;
+          : `Хочу узнать актуальную цену с бонусом из колеса.`;
 
-        const medText = `Здравствуйте! Интересует ПВХ-брудер Medium (80×60×58 см). ${bonusNote} Подскажите цену и доставку?`;
-        const stdText = `Здравствуйте! Интересует ПВХ-брудер Standard (100×60×58 см). ${bonusNote} Подскажите цену и доставку?`;
+        const medText = `Здравствуйте! Интересует расчёт стоимости ПВХ-брудера Medium (80×60×58 см). ${bonusNote} Подскажите цену и доставку?`;
+        const stdText = `Здравствуйте! Интересует расчёт стоимости ПВХ-брудера Standard (100×60×58 см). ${bonusNote} Подскажите цену и доставку?`;
 
         const waMed = document.getElementById("waMediumBtn");
         const maxMed = document.getElementById("maxMediumBtn");
@@ -1305,6 +1351,7 @@
           bonusesList.innerHTML = "";
           [...state.history].reverse().forEach((item) => {
             const msg = buildCouponMessage(item);
+            const exp = item.expiresAt || (Date.now() + BONUS_TTL_MS);
             const row = document.createElement("div");
             row.className = "bonus-item";
             row.innerHTML = `
@@ -1312,7 +1359,10 @@
                 <div>
                   <div class="bonus-title">${item.full}</div>
                   <div class="bonus-sub">Попытка №${item.attempt} • ${item.datetime}</div>
-                  <span class="code-pill">${item.promo}</span>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px;">
+                    <span class="code-pill" style="margin-top:0;">${item.promo}</span>
+                    <span class="timer-pill" style="margin-top:0;" data-expires-at="${exp}">⏳ Действует ещё: ${formatCountdown(exp)}</span>
+                  </div>
                 </div>
                 <button type="button" class="copy-mini">Копировать</button>
               </div>
@@ -1390,7 +1440,8 @@
               label: sector.label,
               full: sector.full,
               promo,
-              datetime
+              datetime,
+              expiresAt: Date.now() + BONUS_TTL_MS
             };
             state.history.push(record);
             saveState();
@@ -1417,6 +1468,7 @@
         modalPrizeName.textContent = record.full;
         modalPromoCode.textContent = record.promo;
         modalMetaInfo.textContent = `Попытка №${record.attempt} • ${record.datetime}`;
+        document.getElementById("modalTimerPill").textContent = "⏳ Бонус сгорит через: " + formatCountdown(record.expiresAt);
         lastCouponText = buildCouponMessage(record);
         modalSendWaBtn.href = buildWaUrl(lastCouponText);
         modalSendMaxBtn.href = MASTER_CONFIG.maxProfileUrl;
